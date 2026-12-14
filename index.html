@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tết Mini Games - Vui Xuân Trúng Lộc</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%23D9262E' stroke='%23FFD15C' stroke-width='4'/%3E%3Cpath d='M12 18 Q32 34 52 18' fill='none' stroke='%23FFD15C' stroke-width='3'/%3E%3Ccircle cx='32' cy='28' r='9' fill='%23FFD15C'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Website tổng hợp các mini game chọn ngẫu nhiên chủ đề Tết Việt Nam: Bốc Lì Xì, Vòng Quay May Mắn, Bầu Cua Tôm Cá và Rút Quẻ Đầu Năm."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <link rel="stylesheet" href="assets/css/landing.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="brand-link" aria-label="Tết Mini Games - Trang chủ">
+          <span class="brand-link__badge" aria-hidden="true">🧧</span>
+          <span>Tết Mini Games</span>
+        </a>
+
+        <nav class="header-actions" aria-label="Điều hướng chính">
+          <a href="#games" class="btn btn-glass btn-sm">Danh sách game</a>
+          <button
+            type="button"
+            id="audioToggleBtn"
+            class="btn btn-glass btn-sm btn-audio"
+            aria-pressed="true"
+            aria-label="Tắt âm thanh"
+          >
+            <span data-audio-icon aria-hidden="true">🔊</span>
+            <span data-audio-label>Âm thanh: Bật</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroHeading">
+        <div class="container">
+          <div class="hero__card">
+            <div class="hero__content">
+              <div class="hero__pill">
+                <span aria-hidden="true">🌸</span>
+                <span>Chào Xuân Sum Vầy - Chơi Là Có Lộc</span>
+              </div>
+              <h1 id="heroHeading" class="hero__title">
+                Kho <span>Mini Game Tết</span><br />Vui Hết Nấc Cùng Nhau!
+              </h1>
+              <p class="hero__desc">
+                Bộ sưu tập trò chơi chọn ngẫu nhiên vui nhộn dành cho gia đình, nhóm bạn và tiệc tất niên.
+                Chọn nhanh một trò bên dưới để khai xuân rộn ràng tiếng cười nhé!
+              </p>
+              <div class="hero__actions">
+                <a href="games/boc-li-xi/index.html" class="btn btn-gold btn-lg" data-sound-click>
+                  <span aria-hidden="true">🧧</span>
+                  <span>Chơi Bốc Lì Xì ngay</span>
+                </a>
+                <a href="#games" class="btn btn-glass btn-lg" data-sound-click>
+                  <span>Xem tất cả game</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero__art" aria-hidden="true">
+              <svg class="hero__svg" viewBox="0 0 320 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Soft halo -->
+                <circle cx="160" cy="148" r="118" fill="#FFD15C" fill-opacity="0.16" />
+                <circle cx="160" cy="148" r="88" fill="#FFD15C" fill-opacity="0.18" />
+
+                <!-- Sparkles -->
+                <path d="M52 72 L57 84 L69 89 L57 94 L52 106 L47 94 L35 89 L47 84 Z" fill="#FFE699" />
+                <path d="M268 58 L272 67 L281 71 L272 75 L268 84 L264 75 L255 71 L264 67 Z" fill="#FFD15C" />
+                <circle cx="272" cy="186" r="7" fill="#FF9EB5" />
+                <circle cx="48" cy="194" r="6" fill="#FFD84D" />
+
+                <!-- Peeking golden ticket inside envelope -->
+                <rect x="108" y="24" width="104" height="92" rx="14" fill="#FFE285" stroke="#BD7406" stroke-width="4" />
+                <rect x="118" y="34" width="84" height="72" rx="9" fill="#FFF8DD" stroke="#F5A623" stroke-width="2" stroke-dasharray="5 4" />
+                <text x="160" y="65" text-anchor="middle" fill="#B81820" font-size="22" font-weight="800" font-family="sans-serif">LỘC</text>
+
+                <!-- Back envelope shadow -->
+                <rect x="86" y="76" width="148" height="178" rx="24" fill="#6E0B10" opacity="0.45" transform="translate(8 10)" />
+
+                <!-- Red envelope body -->
+                <rect x="86" y="76" width="148" height="178" rx="24" fill="#D9262E" stroke="#FFD15C" stroke-width="5" />
+                <!-- Top curved flap -->
+                <path d="M88 94 C118 148 202 148 232 94 L232 82 C232 78 228 76 222 76 L98 76 C92 76 88 78 88 82 Z" fill="#B81820" stroke="#FFD15C" stroke-width="4" />
+                <!-- Center lucky gold coin seal -->
+                <circle cx="160" cy="136" r="28" fill="#FFD15C" stroke="#FFF1B8" stroke-width="4" />
+                <circle cx="160" cy="136" r="21" fill="#F5A623" stroke="#9E1418" stroke-width="2" />
+                <text x="160" y="144" text-anchor="middle" fill="#750D12" font-size="22" font-weight="800" font-family="sans-serif">TẾT</text>
+
+                <!-- Cute bottom motifs -->
+                <rect x="114" y="188" width="92" height="36" rx="12" fill="#9E1418" stroke="#FFD15C" stroke-width="2.5" />
+                <text x="160" y="212" text-anchor="middle" fill="#FFF1B8" font-size="16" font-weight="800" font-family="sans-serif">PHÁT TÀI</text>
+
+                <!-- Floating Hoa Mai & Hoa Dao -->
+                <g transform="translate(46 130)">
+                  <circle cx="16" cy="6" r="7" fill="#FFD84D" />
+                  <circle cx="25" cy="13" r="7" fill="#FFD84D" />
+                  <circle cx="22" cy="24" r="7" fill="#FFD84D" />
+                  <circle cx="10" cy="24" r="7" fill="#FFD84D" />
+                  <circle cx="7" cy="13" r="7" fill="#FFD84D" />
+                  <circle cx="16" cy="16" r="4.5" fill="#D9531E" />
+                </g>
+                <g transform="translate(238 112)">
+                  <circle cx="16" cy="6" r="7" fill="#FF9EB5" />
+                  <circle cx="25" cy="13" r="7" fill="#FF9EB5" />
+                  <circle cx="22" cy="24" r="7" fill="#FF9EB5" />
+                  <circle cx="10" cy="24" r="7" fill="#FF9EB5" />
+                  <circle cx="7" cy="13" r="7" fill="#FF9EB5" />
+                  <circle cx="16" cy="16" r="4.5" fill="#B81820" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" class="games-section" aria-labelledby="gamesHeading">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-heading__eyebrow">Chọn Trò Chơi Khai Xuân</span>
+            <h2 id="gamesHeading" class="section-heading__title">Danh Sách Mini Game Tết</h2>
+            <p class="section-heading__sub">
+              Thử vận may đầu năm - đơn giản, nhanh gọn, cười thả ga trên cả điện thoại lẫn máy tính.
+            </p>
+          </div>
+
+          <div class="games-grid">
+            <!-- Game 1: Boc Li Xi (Live) -->
+            <article class="game-card game-card--featured">
+              <div class="game-card__top">
+                <span class="game-badge game-badge--live">● Đang mở</span>
+                <span aria-hidden="true">✨</span>
+              </div>
+              <div class="game-card__illus" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="26" y="16" width="68" height="88" rx="14" fill="#D9262E" stroke="#9E1418" stroke-width="4" />
+                  <path d="M28 30 C46 58 74 58 92 30" stroke="#FFD15C" stroke-width="4" fill="#B81820" />
+                  <circle cx="60" cy="52" r="15" fill="#FFD15C" stroke="#FFF1B8" stroke-width="3" />
+                  <text x="60" y="57" text-anchor="middle" fill="#750D12" font-size="13" font-weight="800" font-family="sans-serif">LỘC</text>
+                  <rect x="42" y="78" width="36" height="12" rx="6" fill="#FFD15C" opacity="0.9" />
+                </svg>
+              </div>
+              <h3 class="game-card__title">Bốc Lì Xì</h3>
+              <p class="game-card__desc">
+                Tự chọn mệnh giá tiền từ 10k đến 500k kèm các phần thưởng Custom siêu lầy, xáo trộn ngẫu nhiên và tự tay kéo mở từng bao lì xì!
+              </p>
+              <a href="games/boc-li-xi/index.html" class="btn btn-gold game-card__cta" data-sound-click>
+                <span>Chơi ngay</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <!-- Game 2: Vong Quay May Man (Coming Soon) -->
+            <article
+              class="game-card game-card--coming"
+              role="button"
+              tabindex="0"
+              data-coming-soon="Vòng Quay May Mắn"
+            >
+              <div class="game-card__top">
+                <span class="game-badge game-badge--soon">⏳ Sắp ra mắt</span>
+              </div>
+              <div class="game-card__illus" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="60" cy="64" r="40" fill="#FFD15C" stroke="#9E1418" stroke-width="4" />
+                  <path d="M60 64 L60 24 A40 40 0 0 1 95 44 Z" fill="#D9262E" />
+                  <path d="M60 64 L95 44 A40 40 0 0 1 95 84 Z" fill="#F5A623" />
+                  <path d="M60 64 L95 84 A40 40 0 0 1 60 104 Z" fill="#D9262E" />
+                  <path d="M60 64 L60 104 A40 40 0 0 1 25 84 Z" fill="#FF9EB5" />
+                  <path d="M60 64 L25 84 A40 40 0 0 1 25 44 Z" fill="#D9262E" />
+                  <path d="M60 64 L25 44 A40 40 0 0 1 60 24 Z" fill="#FFD84D" />
+                  <circle cx="60" cy="64" r="11" fill="#FFF6E5" stroke="#9E1418" stroke-width="3.5" />
+                  <path d="M60 12 L52 28 L68 28 Z" fill="#9E1418" stroke="#FFD15C" stroke-width="2" />
+                </svg>
+              </div>
+              <h3 class="game-card__title">Vòng Quay May Mắn</h3>
+              <p class="game-card__desc">
+                Quay chọn thử thách, phần quà hoặc người khao trà sữa đầu xuân với hiệu ứng vòng quay hồi hộp từng vòng.
+              </p>
+              <button type="button" class="btn btn-cream game-card__cta" tabindex="-1">
+                <span>Sắp ra mắt</span>
+              </button>
+            </article>
+
+            <!-- Game 3: Bau Cua Tom Ca (Coming Soon) -->
+            <article
+              class="game-card game-card--coming"
+              role="button"
+              tabindex="0"
+              data-coming-soon="Bầu Cua Tôm Cá"
+            >
+              <div class="game-card__top">
+                <span class="game-badge game-badge--soon">⏳ Sắp ra mắt</span>
+              </div>
+              <div class="game-card__illus" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="20" y="34" width="46" height="46" rx="12" fill="#FFFBF2" stroke="#9E1418" stroke-width="4" transform="rotate(-10 43 57)" />
+                  <circle cx="43" cy="57" r="8" fill="#D9262E" />
+                  <rect x="54" y="44" width="46" height="46" rx="12" fill="#FFE699" stroke="#9E1418" stroke-width="4" transform="rotate(10 77 67)" />
+                  <circle cx="69" cy="59" r="5" fill="#9E1418" />
+                  <circle cx="85" cy="75" r="5" fill="#9E1418" />
+                  <circle cx="77" cy="67" r="5" fill="#D9262E" />
+                </svg>
+              </div>
+              <h3 class="game-card__title">Bầu Cua Tôm Cá</h3>
+              <p class="game-card__desc">
+                Lắc đĩa xí ngầu dân gian ngày Tết với 6 linh vật quen thuộc, khuấy động không khí sum họp gia đình.
+              </p>
+              <button type="button" class="btn btn-cream game-card__cta" tabindex="-1">
+                <span>Sắp ra mắt</span>
+              </button>
+            </article>
+
+            <!-- Game 4: Rut Que Dau Nam (Coming Soon) -->
+            <article
+              class="game-card game-card--coming"
+              role="button"
+              tabindex="0"
+              data-coming-soon="Rút Quẻ Đầu Năm"
+            >
+              <div class="game-card__top">
+                <span class="game-badge game-badge--soon">⏳ Sắp ra mắt</span>
+              </div>
+              <div class="game-card__illus" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="40" y="18" width="9" height="42" rx="4" fill="#F5A623" stroke="#750D12" stroke-width="2.5" transform="rotate(-10 44 39)" />
+                  <rect x="56" y="14" width="9" height="46" rx="4" fill="#FFD15C" stroke="#750D12" stroke-width="2.5" />
+                  <rect x="72" y="20" width="9" height="40" rx="4" fill="#F5A623" stroke="#750D12" stroke-width="2.5" transform="rotate(10 76 40)" />
+                  <rect x="34" y="48" width="52" height="54" rx="12" fill="#C81D25" stroke="#FFD15C" stroke-width="4" />
+                  <rect x="44" y="62" width="32" height="24" rx="6" fill="#FFD15C" />
+                  <text x="60" y="79" text-anchor="middle" fill="#750D12" font-size="13" font-weight="800" font-family="sans-serif">QUẺ</text>
+                </svg>
+              </div>
+              <h3 class="game-card__title">Rút Quẻ Đầu Năm</h3>
+              <p class="game-card__desc">
+                Lắc ống xăm xin quẻ vui đầu xuân, nhận ngay thông điệp tích cực và lời chúc dí dỏm cho cả năm thuận lợi.
+              </p>
+              <button type="button" class="btn btn-cream game-card__cta" tabindex="-1">
+                <span>Sắp ra mắt</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p><strong>Chúc Mừng Năm Mới - Vạn Sự Như Ý - Tiền Vào Như Nước!</strong></p>
+        <p>Tết Mini Games • Phiên bản 1.0</p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="assets/js/audio.js"></script>
+  <script src="assets/js/festive-bg.js"></script>
+  <script>
+    (function initLandingPage() {
+      "use strict";
+
+      if (window.TetFestiveBg) {
+        window.TetFestiveBg.init({ density: "normal" });
+      }
+
+      const audioBtn = document.getElementById("audioToggleBtn");
+      if (window.TetAudio && audioBtn) {
+        window.TetAudio.bindToggleButton(audioBtn);
+      }
+
+      const toastContainer = document.getElementById("toastContainer");
+      const funnySoonMessages = [
+        "Đang gói bánh chưng thêm tính năng - hẹn bạn Tết này quay lại chơi nhé!",
+        "Trò này đang được các ông đồ code gấp rút, sắp khai trương rồi!",
+        "Đợi thêm chút xíu nhé, trong lúc chờ ghé Bốc Lì Xì lấy lộc trước nào!",
+      ];
+      let toastIndex = 0;
+
+      function showToast(message) {
+        if (!toastContainer) return;
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+
+        // Keep at most 2 toasts stacked
+        while (toastContainer.children.length > 2) {
+          toastContainer.removeChild(toastContainer.firstChild);
+        }
+
+        setTimeout(function fadeOut() {
+          toast.classList.add("is-leaving");
+          setTimeout(function removeEl() {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 230);
+        }, 2800);
+      }
+
+      document.querySelectorAll("[data-sound-click]").forEach(function bindSound(el) {
+        el.addEventListener("click", function onClick() {
+          if (window.TetAudio) window.TetAudio.playClick();
+        });
+      });
+
+      document.querySelectorAll("[data-coming-soon]").forEach(function bindSoon(card) {
+        function triggerSoon() {
+          if (window.TetAudio) window.TetAudio.playClick();
+          const title = card.getAttribute("data-coming-soon") || "Mini Game";
+          const note = funnySoonMessages[toastIndex % funnySoonMessages.length];
+          toastIndex += 1;
+          showToast("🎉 " + title + ": " + note);
+        }
+
+        card.addEventListener("click", triggerSoon);
+        card.addEventListener("keydown", function onKey(event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            triggerSoon();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,661 @@
+/* =========================================================
+   Tet Mini Games - Shared Design System & Common Components
+   Style: Playful Modern Cartoon meets Traditional Vietnamese Tet
+   ========================================================= */
+
+:root {
+  /* Core Tet Palette */
+  --red-deep: #6e0b10;
+  --red-dark: #8c1016;
+  --red-primary: #b81820;
+  --red-bright: #d9262e;
+  --red-soft: #f9d8d6;
+
+  --gold-light: #fff1b8;
+  --gold-primary: #ffd15c;
+  --gold-deep: #f5a623;
+  --gold-shadow: #bd7406;
+
+  --cream-bg: #fff6e5;
+  --cream-card: #fffcf5;
+  --cream-tint: #ffefd4;
+  --cream-border: #efc98e;
+
+  --ink-dark: #4a0e12;
+  --ink-body: #662327;
+  --ink-muted: #8a4b4f;
+  --ink-light: #fff8eb;
+
+  --green-ok: #258a4b;
+  --green-ok-bg: #e5f8ec;
+  --danger: #d12229;
+  --danger-bg: #ffe7e8;
+
+  /* Shape & Elevation */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 10px 28px rgba(74, 14, 18, 0.24), 0 4px 0 rgba(74, 14, 18, 0.16);
+  --shadow-float: 0 18px 42px rgba(56, 7, 10, 0.36);
+
+  /* Typography */
+  --font-display: "Baloo 2", "Quicksand", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --container-max: 1120px;
+  --header-height: 70px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink-light);
+  background-color: var(--red-dark);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 209, 92, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 82% 20%, rgba(255, 134, 102, 0.16) 0%, transparent 44%),
+    radial-gradient(circle at 50% 90%, rgba(110, 11, 16, 0.85) 0%, transparent 60%),
+    linear-gradient(165deg, var(--red-primary) 0%, var(--red-dark) 52%, var(--red-deep) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+
+/* Subtle traditional cloud/diamond lattice pattern */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.06;
+  background-image:
+    radial-gradient(circle at 20px 20px, var(--gold-primary) 2px, transparent 2.5px),
+    radial-gradient(circle at 60px 60px, var(--gold-primary) 2px, transparent 2.5px);
+  background-size: 80px 80px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--gold-primary);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Layout Containers */
+.page-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================================
+   Festive Background Layer (Lanterns & Falling Blossoms)
+   ========================================================= */
+.festive-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.festive-lantern {
+  position: absolute;
+  top: calc(var(--header-height) - 4px);
+  width: 64px;
+  height: 118px;
+  transform-origin: top center;
+  animation: lanternSway 4.8s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(64, 5, 8, 0.35));
+}
+
+.festive-lantern--left {
+  left: 24px;
+}
+
+.festive-lantern--right {
+  right: 24px;
+  animation-delay: -2.1s;
+  animation-duration: 5.4s;
+}
+
+@keyframes lanternSway {
+  0%, 100% {
+    transform: rotate(-4.5deg);
+  }
+  50% {
+    transform: rotate(4.5deg);
+  }
+}
+
+.festive-petals {
+  position: absolute;
+  inset: 0;
+}
+
+.festive-petal {
+  position: absolute;
+  top: -36px;
+  left: var(--petal-x, 50%);
+  width: var(--petal-size, 18px);
+  height: var(--petal-size, 18px);
+  opacity: var(--petal-opacity, 0.8);
+  will-change: transform;
+  animation:
+    petalFall var(--petal-duration, 12s) linear var(--petal-delay, 0s) infinite,
+    petalDrift var(--petal-sway, 4s) ease-in-out var(--petal-delay, 0s) infinite alternate;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    margin-left: -18px;
+  }
+  100% {
+    margin-left: 18px;
+  }
+}
+
+.festive-bg.is-paused .festive-lantern,
+.festive-bg.is-paused .festive-petal {
+  animation-play-state: paused;
+}
+
+/* =========================================================
+   Top Header / Toolbar
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(118, 12, 18, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(255, 209, 92, 0.38);
+  box-shadow: 0 6px 20px rgba(56, 6, 9, 0.28);
+}
+
+.site-header__inner {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+}
+
+.brand-link__badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--gold-primary), var(--gold-deep));
+  color: var(--red-deep);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  border: 2.5px solid var(--gold-light);
+  box-shadow: 0 4px 0 var(--gold-shadow);
+  flex-shrink: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   Buttons (Playful 3D Game Style)
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 2.5px solid transparent;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease, background-color 0.14s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+.btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  filter: grayscale(0.25);
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #ffe285 0%, var(--gold-primary) 55%, var(--gold-deep) 100%);
+  color: var(--ink-dark);
+  border-color: var(--gold-light);
+  box-shadow: 0 5px 0 var(--gold-shadow), 0 10px 18px rgba(74, 14, 18, 0.25);
+}
+
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 var(--gold-shadow), 0 14px 22px rgba(74, 14, 18, 0.3);
+}
+
+.btn-gold:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--gold-shadow);
+}
+
+.btn-red {
+  background: linear-gradient(180deg, #e7363e 0%, var(--red-primary) 100%);
+  color: var(--gold-light);
+  border-color: var(--gold-primary);
+  box-shadow: 0 5px 0 var(--red-deep), 0 10px 18px rgba(74, 14, 18, 0.28);
+}
+
+.btn-red:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.btn-red:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--red-deep);
+}
+
+.btn-cream {
+  background: var(--cream-card);
+  color: var(--ink-dark);
+  border-color: var(--cream-border);
+  box-shadow: 0 4px 0 #d4aa6c;
+}
+
+.btn-cream:hover:not(:disabled) {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-cream:active:not(:disabled) {
+  box-shadow: 0 1px 0 #d4aa6c;
+}
+
+.btn-glass {
+  background: rgba(255, 246, 229, 0.14);
+  color: var(--gold-light);
+  border-color: rgba(255, 209, 92, 0.45);
+  box-shadow: 0 3px 0 rgba(64, 5, 8, 0.4);
+}
+
+.btn-glass:hover:not(:disabled) {
+  background: rgba(255, 246, 229, 0.24);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 0.92rem;
+}
+
+.btn-lg {
+  min-height: 54px;
+  padding: 13px 28px;
+  font-size: 1.18rem;
+}
+
+.btn-audio {
+  min-width: 44px;
+  padding: 8px 14px;
+}
+
+.btn-audio[aria-pressed="false"] {
+  opacity: 0.8;
+}
+
+/* =========================================================
+   Modals & Confirmation Dialogs
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(44, 4, 7, 0.76);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 660px;
+  max-height: min(90vh, 840px);
+  background: var(--cream-bg);
+  color: var(--ink-dark);
+  border-radius: var(--radius-lg);
+  border: 4px solid var(--gold-primary);
+  box-shadow: var(--shadow-float), 0 0 0 4px rgba(184, 24, 32, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(18px) scale(0.96);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.is-open .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.modal-card--sm {
+  max-width: 440px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px;
+  background: linear-gradient(135deg, var(--red-bright), var(--red-primary));
+  color: var(--gold-light);
+  border-bottom: 3px solid var(--gold-primary);
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 241, 184, 0.65);
+  background: rgba(110, 11, 16, 0.55);
+  color: var(--gold-light);
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.modal-close:hover {
+  background: rgba(110, 11, 16, 0.9);
+  transform: scale(1.06);
+}
+
+.modal-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.modal-footer {
+  padding: 14px 22px;
+  background: var(--cream-tint);
+  border-top: 2px solid var(--cream-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   Toast Notifications
+   ========================================================= */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 220;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  width: min(92vw, 440px);
+}
+
+.toast {
+  pointer-events: auto;
+  background: linear-gradient(135deg, #4a0e12, #7a1219);
+  color: var(--gold-light);
+  border: 2.5px solid var(--gold-primary);
+  border-radius: var(--radius-pill);
+  padding: 11px 20px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(34, 3, 5, 0.45);
+  animation: toastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.toast.is-leaving {
+  animation: toastOut 0.22s ease forwards;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+}
+
+/* =========================================================
+   Safe Money Image Fallback Card (2.2:1 aspect ratio)
+   ========================================================= */
+.money-fallback {
+  width: 100%;
+  aspect-ratio: 2.2 / 1;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  text-align: center;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+  background: linear-gradient(135deg, #d8292f, #8a1016);
+  box-shadow: inset 0 0 0 2px rgba(255, 209, 92, 0.5);
+}
+
+.money-fallback--10k { background: linear-gradient(135deg, #e5c26b, #b68029); color: #4d2e08; }
+.money-fallback--20k { background: linear-gradient(135deg, #7ec6f2, #2b79b6); color: #0a345a; }
+.money-fallback--50k { background: linear-gradient(135deg, #f095b8, #b84270); color: #540d2a; }
+.money-fallback--100k { background: linear-gradient(135deg, #8ed687, #358b46); color: #0e431a; }
+.money-fallback--200k { background: linear-gradient(135deg, #f39d72, #c95229); color: #581806; }
+.money-fallback--500k { background: linear-gradient(135deg, #74dbd3, #208289); color: #063b40; }
+.money-fallback--custom { background: linear-gradient(135deg, #d8292f, #8a1016); color: #ffe082; }
+
+.money-fallback__value {
+  font-size: clamp(0.8rem, 2vw, 1.4rem);
+}
+
+.money-fallback__sub {
+  font-size: 0.68rem;
+  opacity: 0.88;
+  font-weight: 700;
+}
+
+/* =========================================================
+   Site Footer
+   ========================================================= */
+.site-footer {
+  margin-top: auto;
+  padding: 26px 20px 32px;
+  text-align: center;
+  color: rgba(255, 241, 184, 0.82);
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 209, 92, 0.2);
+  background: rgba(74, 8, 12, 0.35);
+}
+
+.site-footer p {
+  margin: 4px 0;
+}
+
+/* =========================================================
+   Responsive & Reduced Motion
+   ========================================================= */
+@media (max-width: 720px) {
+  .festive-lantern {
+    display: none;
+  }
+
+  .brand-link {
+    font-size: 1.15rem;
+  }
+
+  .brand-link__badge {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+
+  .modal-body,
+  .modal-header,
+  .modal-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .festive-lantern,
+  .festive-petal {
+    animation: none !important;
+  }
+
+  .festive-petals {
+    display: none !important;
+  }
+
+  .btn,
+  .modal-backdrop,
+  .modal-card {
+    transition-duration: 0.01ms !important;
+  }
+}

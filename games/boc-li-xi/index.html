@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bốc Lì Xì - Tết Mini Games</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='10' fill='%23D9262E' stroke='%23FFD15C' stroke-width='4'/%3E%3Cpath d='M12 18 Q32 34 52 18' fill='none' stroke='%23FFD15C' stroke-width='3'/%3E%3Ccircle cx='32' cy='28' r='9' fill='%23FFD15C'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Game Bốc Lì Xì chủ đề Tết: tạo danh sách mệnh giá tiền và phần thưởng tùy chỉnh, xáo trộn ngẫu nhiên và tự tay kéo rút bao lì xì may mắn."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../assets/css/common.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Game Toolbar -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <div class="toolbar-left">
+          <a href="../../index.html" class="btn btn-glass btn-sm" id="backHomeBtn">
+            <span aria-hidden="true">←</span>
+            <span>Trang chủ</span>
+          </a>
+          <div class="game-brand">
+            <span aria-hidden="true">🧧</span>
+            <span>Bốc Lì Xì</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div id="remainingBadge" class="status-pill" hidden aria-live="polite">
+            <span aria-hidden="true">🧧</span>
+            <span id="remainingText">Còn 0 / 0 bao</span>
+          </div>
+
+          <button
+            type="button"
+            id="newListHeaderBtn"
+            class="btn btn-gold btn-sm"
+            hidden
+          >
+            <span>+ Tạo danh sách mới</span>
+          </button>
+
+          <button
+            type="button"
+            id="audioToggleBtn"
+            class="btn btn-glass btn-sm btn-audio"
+            aria-pressed="true"
+            aria-label="Tắt âm thanh"
+          >
+            <span data-audio-icon aria-hidden="true">🔊</span>
+            <span data-audio-label class="audio-label-text">Âm thanh: Bật</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-main">
+      <div class="container">
+        <!-- View 1: Empty / Welcome State -->
+        <section id="emptyView" class="state-card" aria-labelledby="emptyHeading">
+          <div class="state-card__art" aria-hidden="true">
+            <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="90" cy="92" r="76" fill="#FFD15C" fill-opacity="0.24" />
+              <rect x="44" y="28" width="92" height="122" rx="18" fill="#D9262E" stroke="#FFD15C" stroke-width="5" />
+              <path d="M46 46 C72 82 108 82 134 46" fill="#B81820" stroke="#FFD15C" stroke-width="4" />
+              <circle cx="90" cy="76" r="22" fill="#FFD15C" stroke="#FFF1B8" stroke-width="4" />
+              <text x="90" y="83" text-anchor="middle" fill="#750D12" font-size="18" font-weight="800" font-family="sans-serif">TẾT</text>
+              <rect x="64" y="114" width="52" height="18" rx="9" fill="#FFF1B8" opacity="0.9" />
+            </svg>
+          </div>
+          <h1 id="emptyHeading" class="state-card__title">Khai Xuân Bốc Lì Xì!</h1>
+          <p class="state-card__desc">
+            Hãy chuẩn bị danh sách các mệnh giá tiền hoặc phần thưởng Custom thú vị.
+            Hệ thống sẽ xáo trộn ngẫu nhiên để mọi người cùng tự tay kéo rút bao lì xì may mắn!
+          </p>
+          <button type="button" id="openSetupPrimaryBtn" class="btn btn-gold btn-lg">
+            <span aria-hidden="true">✨</span>
+            <span>Tạo danh sách lì xì</span>
+          </button>
+        </section>
+
+        <!-- View 2: Corrupted Storage Recovery -->
+        <section id="corruptView" class="state-card" hidden aria-labelledby="corruptHeading">
+          <div class="state-card__emoji" aria-hidden="true">⚠️</div>
+          <h1 id="corruptHeading" class="state-card__title">Dữ liệu phiên trước không hợp lệ</h1>
+          <p class="state-card__desc">
+            Dữ liệu lưu trong trình duyệt có thể đã bị hỏng hoặc thuộc phiên bản cũ.
+            Bạn có thể xóa dữ liệu cũ an toàn và tạo ngay một lượt lì xì mới nhé!
+          </p>
+          <button type="button" id="recoverCorruptBtn" class="btn btn-gold btn-lg">
+            <span>Tạo phiên lì xì mới</span>
+          </button>
+        </section>
+
+        <!-- View 3: Active Envelope Grid -->
+        <section id="gridView" class="grid-stage" hidden aria-labelledby="gridHeading">
+          <div class="grid-stage__header">
+            <h1 id="gridHeading" class="grid-stage__title">Chọn Một Bao Lì Xì May Mắn!</h1>
+            <p class="grid-stage__hint">
+              Bấm vào bao bất kỳ rồi <strong>kéo tờ lì xì lên trên</strong> để mở lộc đầu năm.
+            </p>
+          </div>
+
+          <div id="envelopeGrid" class="envelope-grid" role="list" aria-label="Danh sách bao lì xì"></div>
+        </section>
+
+        <!-- View 4: End Summary Screen -->
+        <section id="summaryView" class="summary-card" hidden aria-labelledby="summaryHeading">
+          <div class="summary-card__ribbon">🎊 Hoàn Thành Lượt Chơi 🎊</div>
+          <h1 id="summaryHeading" class="summary-card__title">
+            Hết lì xì rồi! Chúc mừng năm mới!
+          </h1>
+          <p class="summary-card__sub">
+            Chúc cả nhà năm mới sức khỏe dồi dào, phát tài phát lộc và lúc nào cũng tràn ngập tiếng cười!
+          </p>
+
+          <div class="summary-stats">
+            <div class="summary-stat">
+              <span class="summary-stat__icon" aria-hidden="true">🧧</span>
+              <span class="summary-stat__label">Tổng số bao đã mở</span>
+              <strong id="summaryOpenedCount" class="summary-stat__value">0 bao</strong>
+            </div>
+
+            <div class="summary-stat">
+              <span class="summary-stat__icon" aria-hidden="true">💰</span>
+              <span class="summary-stat__label">Tổng tiền mặt nhận được</span>
+              <strong id="summaryCashTotal" class="summary-stat__value">0đ</strong>
+            </div>
+
+            <div class="summary-stat summary-stat--wide">
+              <span class="summary-stat__icon" aria-hidden="true">🎁</span>
+              <span class="summary-stat__label">Phần thưởng Custom đã nhận</span>
+              <div id="summaryCustomList" class="summary-custom-list"></div>
+            </div>
+          </div>
+
+          <button type="button" id="playAgainBtn" class="btn btn-gold btn-lg">
+            <span aria-hidden="true">✨</span>
+            <span>Tạo lượt lì xì mới</span>
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p><strong>Tết Mini Games - Bốc Lì Xì</strong> • Kéo nhẹ tay, rước lộc đầy nhà!</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal 1: Create Envelope List -->
+  <div
+    id="setupModal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="setupModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="setupModalTitle" class="modal-title">🧧 Tạo Danh Sách Lì Xì</h2>
+        <button type="button" id="closeSetupBtn" class="modal-close" aria-label="Đóng bảng tạo danh sách">
+          ×
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="setup-limit-bar">
+          <span>Chọn số lượng từng loại tiền hoặc thêm quà Custom:</span>
+          <span id="setupLimitPill" class="limit-pill">0 / 30 bao</span>
+        </div>
+
+        <!-- Standard Denominations -->
+        <div class="setup-section">
+          <h3 class="setup-section__title">Mệnh giá tiền Việt Nam</h3>
+          <div id="standardRowsContainer" class="money-rows"></div>
+        </div>
+
+        <!-- Custom Rewards -->
+        <div class="setup-section">
+          <div class="setup-section__head">
+            <h3 class="setup-section__title">Phần thưởng Custom (tùy chỉnh)</h3>
+            <button type="button" id="addCustomRowBtn" class="btn btn-cream btn-sm">
+              + Thêm mục Custom
+            </button>
+          </div>
+          <div id="customRowsContainer" class="money-rows"></div>
+        </div>
+
+        <p id="setupGlobalError" class="setup-error" role="alert" hidden></p>
+      </div>
+
+      <div class="modal-footer setup-footer">
+        <div class="setup-summary" aria-live="polite">
+          <div class="setup-summary__row">
+            <span>Tổng bao: <strong id="setupTotalCount">0</strong> / 30</span>
+            <span>•</span>
+            <span>Tiền mặt: <strong id="setupTotalCash">0đ</strong></span>
+          </div>
+          <div id="setupCustomSummary" class="setup-summary__sub">
+            Phần thưởng Custom: 0 bao
+          </div>
+        </div>
+
+        <button type="button" id="submitLiXiBtn" class="btn btn-red btn-lg setup-submit-btn" disabled>
+          <span>Lì xììììììì</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Confirm Replace Active Session -->
+  <div
+    id="confirmModal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-card modal-card--sm">
+      <div class="modal-header">
+        <h2 id="confirmModalTitle" class="modal-title">Tạo danh sách mới?</h2>
+        <button type="button" id="closeConfirmBtn" class="modal-close" aria-label="Hủy">
+          ×
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalDesc" class="confirm-desc">
+          Hiện vẫn còn bao lì xì chưa mở. Tạo danh sách mới sẽ thay thế lượt chơi đang diễn ra.
+        </p>
+      </div>
+      <div class="modal-footer confirm-footer">
+        <button type="button" id="cancelConfirmBtn" class="btn btn-cream">Giữ lượt hiện tại</button>
+        <button type="button" id="proceedConfirmBtn" class="btn btn-red">Tạo mới luôn</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Pull-to-Open Envelope Popup -->
+  <div
+    id="openModal"
+    class="modal-backdrop open-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="openModalTitle"
+    aria-hidden="true"
+  >
+    <div class="open-popup" id="openPopupCard">
+      <button
+        type="button"
+        id="closeOpenModalBtn"
+        class="modal-close open-popup__close"
+        aria-label="Đóng và chưa mở bao này"
+      >
+        ×
+      </button>
+
+      <h2 id="openModalTitle" class="sr-only">Mở bao lì xì</h2>
+
+      <!-- Phase A: Pull to Open (Unopened) -->
+      <div id="pullPhase" class="pull-phase">
+        <div id="pullHint" class="pull-hint" aria-live="polite">
+          <span class="pull-hint__arrow" aria-hidden="true">↑</span>
+          <span id="pullHintText">Kéo lên để rút lì xì!</span>
+        </div>
+
+        <div class="pull-progress" aria-hidden="true">
+          <div id="pullProgressBar" class="pull-progress__fill"></div>
+        </div>
+
+        <div id="pullStage" class="pull-stage">
+          <!-- Back of red envelope + open top flap -->
+          <div class="env-back" aria-hidden="true">
+            <div class="env-flap-open"></div>
+          </div>
+
+          <!-- Draggable Mystery Gold Sleeve (hides real value until >= 55%) -->
+          <div
+            id="mysteryTicket"
+            class="mystery-ticket"
+            role="slider"
+            tabindex="0"
+            aria-label="Kéo lên để rút tờ lì xì bí mật"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div class="mystery-ticket__inner">
+              <div class="mystery-ticket__grip" aria-hidden="true">
+                <span></span>
+                <span></span>
+              </div>
+              <div class="mystery-ticket__q" aria-hidden="true">?</div>
+              <div class="mystery-ticket__label">LÌ XÌ BÍ MẬT</div>
+              <div class="mystery-ticket__sub">Kéo mạnh lên trên</div>
+            </div>
+          </div>
+
+          <!-- Front pocket of red envelope -->
+          <div id="envFront" class="env-front" aria-hidden="true">
+            <div class="env-front__rim"></div>
+            <div class="env-front__coin">
+              <span id="popupEnvelopeWord">LỘC</span>
+            </div>
+            <div class="env-front__footer">CHÚC MỪNG NĂM MỚI</div>
+          </div>
+        </div>
+
+        <p class="pull-a11y-note">
+          Giữ và kéo tấm thẻ vàng lên trên (hoặc nhấn phím Mũi tên lên / Space)
+        </p>
+      </div>
+
+      <!-- Phase B: Revealed Prize -->
+      <div id="revealPhase" class="reveal-phase" hidden>
+        <div class="reveal-rays" aria-hidden="true"></div>
+
+        <div class="reveal-badge">🎉 CHÚC MỪNG BẠN TRÚNG LỘC 🎉</div>
+
+        <div id="revealPrizeMedia" class="reveal-prize-media"></div>
+
+        <div id="revealPrizeValue" class="reveal-prize-value">500.000đ</div>
+
+        <div class="reveal-wish" role="status">
+          <span class="reveal-wish__icon" aria-hidden="true">💬</span>
+          <p id="revealWishText" class="reveal-wish__text"></p>
+        </div>
+
+        <button type="button" id="thankYouBtn" class="btn btn-gold btn-lg reveal-thanks-btn">
+          <span>Cảm ơn</span>
+          <span aria-hidden="true">🙏</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../../assets/vendor/confetti.browser.min.js"></script>
+  <script src="../../assets/js/audio.js"></script>
+  <script src="../../assets/js/effects-manager.js"></script>
+  <script src="../../assets/js/festive-bg.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
