@@ -58,6 +58,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -72,7 +73,7 @@ body {
     radial-gradient(circle at 50% 90%, rgba(110, 11, 16, 0.85) 0%, transparent 60%),
     linear-gradient(165deg, var(--red-primary) 0%, var(--red-dark) 52%, var(--red-deep) 100%);
   background-attachment: fixed;
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.55;
 }
 
@@ -131,6 +132,7 @@ input:focus-visible,
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 .container {
@@ -373,6 +375,23 @@ input:focus-visible,
   background: rgba(255, 246, 229, 0.24);
 }
 
+.btn-simon {
+  background: linear-gradient(180deg, #ffcf70 0%, #f58a24 100%);
+  color: #4a0e12;
+  border-color: #fff1b8;
+  box-shadow: 0 4px 0 #a94c05, 0 8px 16px rgba(74, 14, 18, 0.25);
+}
+
+.btn-simon:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #a94c05, 0 10px 18px rgba(74, 14, 18, 0.3);
+}
+
+.btn-simon:active:not(:disabled) {
+  box-shadow: 0 2px 0 #a94c05;
+}
+
 .btn-sm {
   min-height: 38px;
   padding: 7px 14px;
@@ -613,6 +632,27 @@ input:focus-visible,
   margin: 4px 0;
 }
 
+.simon-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 15px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 209, 92, 0.16);
+  border: 1.5px solid rgba(255, 209, 92, 0.55);
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.simon-footer-link:hover {
+  background: rgba(255, 209, 92, 0.28);
+  transform: translateY(-1px);
+}
+
 /* =========================================================
    Responsive & Reduced Motion
    ========================================================= */
@@ -636,6 +676,12 @@ input:focus-visible,
   .modal-footer {
     padding-left: 16px;
     padding-right: 16px;
+  }
+
+  .btn-simon.btn-sm {
+    padding: 6px 11px;
+    font-size: 0.82rem;
+    min-height: 36px;
   }
 }
 

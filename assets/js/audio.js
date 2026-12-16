@@ -138,6 +138,32 @@
     playTone(210, 0.09, 0.14, "sawtooth", 0.05);
   }
 
+  function playBowlClose() {
+    // Crisp ceramic lid thud
+    playTone(210, 0, 0.09, "triangle", 0.14);
+    playTone(135, 0.02, 0.11, "sine", 0.12);
+    playTone(620, 0, 0.04, "sine", 0.05);
+  }
+
+  function playDiceShake() {
+    // Rhythmic ceramic clacks simulating lively creatures/pieces rattling inside the bowl
+    const ctx = ensureContext();
+    if (!ctx) return;
+    const clacks = [0, 0.11, 0.21, 0.34, 0.45, 0.56, 0.69, 0.81, 0.92];
+    clacks.forEach(function scheduleClack(offset, idx) {
+      const baseFreq = 720 + ((idx * 173) % 420);
+      playTone(baseFreq, offset, 0.045, "triangle", 0.085);
+      playTone(baseFreq * 1.48, offset + 0.012, 0.032, "sine", 0.055);
+    });
+  }
+
+  function playBowlOpen() {
+    // Bright upward lift-off chime
+    playTone(440, 0, 0.11, "triangle", 0.11);
+    playTone(659.25, 0.05, 0.16, "triangle", 0.12);
+    playTone(880, 0.11, 0.22, "sine", 0.09);
+  }
+
   function updateButtonUI(btn) {
     if (!btn) return;
     btn.setAttribute("aria-pressed", enabled ? "true" : "false");
@@ -196,5 +222,8 @@
     playThanks: playThanks,
     playFanfare: playFanfare,
     playError: playError,
+    playBowlClose: playBowlClose,
+    playDiceShake: playDiceShake,
+    playBowlOpen: playBowlOpen,
   };
 })(window);

@@ -11,7 +11,7 @@
   />
   <meta
     name="description"
-    content="Website tổng hợp các mini game chọn ngẫu nhiên chủ đề Tết Việt Nam: Bốc Lì Xì, Vòng Quay May Mắn, Bầu Cua Tôm Cá và Rút Quẻ Đầu Năm."
+    content="Website tổng hợp các mini game chọn ngẫu nhiên chủ đề Tết Việt Nam: Bốc Lì Xì, Bò Cua Tôm Cá, Vòng Quay May Mắn cùng gian hàng ăn vặt Bánh tráng SiMon."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,8 +19,8 @@
     href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="assets/css/common.css" />
-  <link rel="stylesheet" href="assets/css/landing.css" />
+  <link rel="stylesheet" href="assets/css/common.css?v=2.3" />
+  <link rel="stylesheet" href="assets/css/landing.css?v=2.3" />
 </head>
 <body>
   <div class="page-shell">
@@ -167,7 +167,56 @@
               </a>
             </article>
 
-            <!-- Game 2: Vong Quay May Man (Coming Soon) -->
+            <!-- Game 2: Bo Cua Tom Ca (Live) -->
+            <article class="game-card game-card--featured">
+              <div class="game-card__top">
+                <span class="game-badge game-badge--live">● Đang mở</span>
+                <span aria-hidden="true">🔥</span>
+              </div>
+              <div class="game-card__illus" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Porcelain plate -->
+                  <ellipse cx="60" cy="95" rx="46" ry="13" fill="#FFFBF2" stroke="#9E1418" stroke-width="3.5" />
+                  <ellipse cx="60" cy="95" rx="34" ry="8" stroke="#FFD15C" stroke-width="2" />
+                  <!-- Derpy meme Cow peeking -->
+                  <path d="M28 52 C22 42 28 32 36 38" stroke="#2A2022" stroke-width="3.5" stroke-linecap="round" fill="#E8D8BE" />
+                  <path d="M64 46 C70 36 62 28 56 36" stroke="#2A2022" stroke-width="3.5" stroke-linecap="round" fill="#E8D8BE" />
+                  <ellipse cx="46" cy="64" rx="22" ry="23" fill="#FFFDF8" stroke="#2A2022" stroke-width="3.5" />
+                  <path d="M27 56 C33 52 38 58 34 64 C29 66 25 62 27 56 Z" fill="#3B3236" />
+                  <!-- Huge googly tired eyes -->
+                  <circle cx="38" cy="56" r="9.5" fill="#FFFFFF" stroke="#2A2022" stroke-width="3" />
+                  <path d="M29 58 A9.5 9.5 0 0 0 47 58 Z" fill="#8C7694" />
+                  <circle cx="40" cy="54" r="2.2" fill="#2A2022" />
+                  <circle cx="55" cy="55" r="8.5" fill="#FFFFFF" stroke="#2A2022" stroke-width="3" />
+                  <path d="M47 57 A8.5 8.5 0 0 0 63 57 Z" fill="#8C7694" />
+                  <circle cx="57" cy="53" r="2.2" fill="#2A2022" />
+                  <!-- Big pink muzzle -->
+                  <ellipse cx="47" cy="74" rx="14" ry="9" fill="#F5A3B2" stroke="#2A2022" stroke-width="3" />
+                  <circle cx="42" cy="73" r="1.8" fill="#2A2022" />
+                  <circle cx="52" cy="73" r="1.8" fill="#2A2022" />
+                  <!-- Gold chain -->
+                  <path d="M32 85 Q47 93 62 85" stroke="#F5A623" stroke-width="4" stroke-linecap="round" />
+                  <!-- Mini derpy Crab on right -->
+                  <ellipse cx="86" cy="79" rx="15" ry="11" fill="#E6533C" stroke="#2A2022" stroke-width="3" />
+                  <circle cx="80" cy="68" r="5" fill="#FFFFFF" stroke="#2A2022" stroke-width="2.5" />
+                  <circle cx="81" cy="68" r="1.4" fill="#2A2022" />
+                  <circle cx="92" cy="68" r="5" fill="#FFFFFF" stroke="#2A2022" stroke-width="2.5" />
+                  <circle cx="93" cy="68" r="1.4" fill="#2A2022" />
+                  <path d="M74 75 C67 66 71 58 76 62" stroke="#2A2022" stroke-width="3" stroke-linecap="round" fill="#E6533C" />
+                  <path d="M98 75 C106 66 102 58 96 62" stroke="#2A2022" stroke-width="3" stroke-linecap="round" fill="#E6533C" />
+                </svg>
+              </div>
+              <h3 class="game-card__title">Bò Cua Tôm Cá</h3>
+              <p class="game-card__desc">
+                Úp bát lắc đĩa, tự tay kéo "nặn bát" 360 độ ngắm 6 linh vật Bò - Cua - Tôm - Cá - Gà - Nai diễn hoạt ảnh cú đêm siêu lầy kèm bảng Soi cầu!
+              </p>
+              <a href="games/bo-cua-tom-ca/index.html" class="btn btn-gold game-card__cta" data-sound-click>
+                <span>Chơi ngay</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <!-- Game 3: Vong Quay May Man (Coming Soon) -->
             <article
               class="game-card game-card--coming"
               role="button"
@@ -199,63 +248,47 @@
               </button>
             </article>
 
-            <!-- Game 3: Bau Cua Tom Ca (Coming Soon) -->
-            <article
-              class="game-card game-card--coming"
-              role="button"
-              tabindex="0"
-              data-coming-soon="Bầu Cua Tôm Cá"
+            <!-- Partner Shop Card: Banh Trang SiMon -->
+            <a
+              href="https://khoapqb.github.io/si_mon_shop/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="game-card game-card--shop"
+              data-sound-click
             >
               <div class="game-card__top">
-                <span class="game-badge game-badge--soon">⏳ Sắp ra mắt</span>
+                <span class="game-badge game-badge--shop">🛍️ Ăn vặt Tết</span>
+                <span aria-hidden="true">🌶️</span>
               </div>
               <div class="game-card__illus" aria-hidden="true">
                 <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="20" y="34" width="46" height="46" rx="12" fill="#FFFBF2" stroke="#9E1418" stroke-width="4" transform="rotate(-10 43 57)" />
-                  <circle cx="43" cy="57" r="8" fill="#D9262E" />
-                  <rect x="54" y="44" width="46" height="46" rx="12" fill="#FFE699" stroke="#9E1418" stroke-width="4" transform="rotate(10 77 67)" />
-                  <circle cx="69" cy="59" r="5" fill="#9E1418" />
-                  <circle cx="85" cy="75" r="5" fill="#9E1418" />
-                  <circle cx="77" cy="67" r="5" fill="#D9262E" />
+                  <!-- Snack pouch body -->
+                  <path d="M32 24 L88 24 L94 98 C94 103 90 106 85 106 L35 106 C30 106 26 103 26 98 Z" fill="#FFF7E0" stroke="#9E1418" stroke-width="4" stroke-linejoin="round" />
+                  <!-- Top sealed crimp -->
+                  <rect x="30" y="16" width="60" height="10" rx="4" fill="#F58A24" stroke="#9E1418" stroke-width="3.5" />
+                  <line x1="36" y1="21" x2="84" y2="21" stroke="#FFF1B8" stroke-width="2" stroke-dasharray="4 3" />
+                  <!-- Crispy rice paper & toppings peeking inside window -->
+                  <ellipse cx="60" cy="64" rx="24" ry="20" fill="#FFE29A" stroke="#D96B16" stroke-width="3" />
+                  <path d="M44 62 Q54 52 64 60 Q72 68 78 58" stroke="#FFFBF2" stroke-width="5" stroke-linecap="round" />
+                  <path d="M46 72 Q60 66 74 72" stroke="#FFFBF2" stroke-width="4.5" stroke-linecap="round" />
+                  <!-- Chili & lime accents -->
+                  <circle cx="50" cy="58" r="3.2" fill="#D9262E" />
+                  <circle cx="69" cy="66" r="3" fill="#D9262E" />
+                  <circle cx="62" cy="55" r="3.5" fill="#46A854" />
+                  <!-- Brand ribbon -->
+                  <rect x="33" y="76" width="54" height="22" rx="9" fill="#D9262E" stroke="#FFD15C" stroke-width="3" />
+                  <text x="60" y="91" text-anchor="middle" fill="#FFF1B8" font-size="12" font-weight="800" font-family="sans-serif">SiMon</text>
                 </svg>
               </div>
-              <h3 class="game-card__title">Bầu Cua Tôm Cá</h3>
+              <h3 class="game-card__title">Bánh tráng SiMon</h3>
               <p class="game-card__desc">
-                Lắc đĩa xí ngầu dân gian ngày Tết với 6 linh vật quen thuộc, khuấy động không khí sum họp gia đình.
+                Chơi game Tết mà đói bụng thì ghé ngay gian hàng Bánh tráng SiMon - ăn vặt đậm vị, nhâm nhi cực cuốn cùng hội bạn!
               </p>
-              <button type="button" class="btn btn-cream game-card__cta" tabindex="-1">
-                <span>Sắp ra mắt</span>
-              </button>
-            </article>
-
-            <!-- Game 4: Rut Que Dau Nam (Coming Soon) -->
-            <article
-              class="game-card game-card--coming"
-              role="button"
-              tabindex="0"
-              data-coming-soon="Rút Quẻ Đầu Năm"
-            >
-              <div class="game-card__top">
-                <span class="game-badge game-badge--soon">⏳ Sắp ra mắt</span>
-              </div>
-              <div class="game-card__illus" aria-hidden="true">
-                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="40" y="18" width="9" height="42" rx="4" fill="#F5A623" stroke="#750D12" stroke-width="2.5" transform="rotate(-10 44 39)" />
-                  <rect x="56" y="14" width="9" height="46" rx="4" fill="#FFD15C" stroke="#750D12" stroke-width="2.5" />
-                  <rect x="72" y="20" width="9" height="40" rx="4" fill="#F5A623" stroke="#750D12" stroke-width="2.5" transform="rotate(10 76 40)" />
-                  <rect x="34" y="48" width="52" height="54" rx="12" fill="#C81D25" stroke="#FFD15C" stroke-width="4" />
-                  <rect x="44" y="62" width="32" height="24" rx="6" fill="#FFD15C" />
-                  <text x="60" y="79" text-anchor="middle" fill="#750D12" font-size="13" font-weight="800" font-family="sans-serif">QUẺ</text>
-                </svg>
-              </div>
-              <h3 class="game-card__title">Rút Quẻ Đầu Năm</h3>
-              <p class="game-card__desc">
-                Lắc ống xăm xin quẻ vui đầu xuân, nhận ngay thông điệp tích cực và lời chúc dí dỏm cho cả năm thuận lợi.
-              </p>
-              <button type="button" class="btn btn-cream game-card__cta" tabindex="-1">
-                <span>Sắp ra mắt</span>
-              </button>
-            </article>
+              <span class="btn btn-simon game-card__cta">
+                <span>Ghé shop ngay</span>
+                <span aria-hidden="true">↗</span>
+              </span>
+            </a>
           </div>
         </div>
       </section>

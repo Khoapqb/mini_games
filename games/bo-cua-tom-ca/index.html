@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bò Cua Tôm Cá - Tết Mini Games</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23D9262E' stroke='%23FFD15C' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23FFD15C'/%3E%3Ctext x='32' y='38' text-anchor='middle' fill='%23750D12' font-size='16' font-weight='800' font-family='sans-serif'%3EB%C3%92%3C/text%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Game Bò Cua Tôm Cá phiên bản Tết lầy lội: úp bát lắc đĩa, nặn bát 360 độ ngắm 6 linh vật Bò - Cua - Tôm - Cá - Gà - Nai hoạt ảnh siêu hài kèm bảng Soi cầu."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../assets/css/common.css?v=2.3" />
+  <link rel="stylesheet" href="style.css?v=2.3" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Toolbar -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <div class="toolbar-left">
+          <a href="../../index.html" class="btn btn-glass btn-sm" id="backHomeBtn">
+            <span aria-hidden="true">←</span>
+            <span>Trang chủ</span>
+          </a>
+          <div class="game-brand">
+            <span aria-hidden="true">🐮</span>
+            <span>Bò Cua Tôm Cá</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="soiCauBtn"
+            class="btn btn-gold btn-sm"
+            aria-haspopup="dialog"
+          >
+            <span aria-hidden="true">📊</span>
+            <span>Soi cầu</span>
+            <span id="soiCauCountBadge" class="soi-badge">0</span>
+          </button>
+
+          <a
+            href="https://khoapqb.github.io/si_mon_shop/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-simon btn-sm"
+          >
+            <span aria-hidden="true">🌯</span>
+            <span>Bánh tráng SiMon</span>
+          </a>
+
+          <button
+            type="button"
+            id="audioToggleBtn"
+            class="btn btn-glass btn-sm btn-audio"
+            aria-pressed="true"
+            aria-label="Tắt âm thanh"
+          >
+            <span data-audio-icon aria-hidden="true">🔊</span>
+            <span data-audio-label class="audio-label-text">Âm thanh: Bật</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="bocua-main">
+      <div class="container bocua-layout">
+        <!-- Compact Stage Heading & Hint -->
+        <div class="stage-heading">
+          <h1 class="stage-heading__title">Bàn Lắc Bò Cua Tôm Cá</h1>
+          <p id="stageHint" class="stage-heading__hint" aria-live="polite">
+            Bấm <strong>Úp bát &amp; Lắc</strong> để khai xuân ván mới!
+          </p>
+        </div>
+
+        <!-- Central Porcelain Plate + 3 Live Animated Animals + 360° Bowl -->
+        <section class="arena-section" aria-label="Khu vực đĩa sứ và bát úp">
+          <div id="arenaWrap" class="arena-wrap">
+            <!-- Festive circular mat glow -->
+            <div class="plate-mat" aria-hidden="true"></div>
+
+            <!-- Porcelain Plate -->
+            <div id="plateBase" class="plate-base">
+              <div class="plate-inner-ring" aria-hidden="true"></div>
+
+              <!-- 3 Generic Fleeing Silhouettes + Dust Puffs (visible ONLY while peeking < 65%) -->
+              <div id="fleeLayer" class="flee-layer" aria-hidden="true"></div>
+
+              <!-- 3 Live Animated Animals Directly On The Plate (hidden until fully open!) -->
+              <div id="animalsLayer" class="animals-layer" aria-live="polite">
+                <div class="animal-slot animal-slot--0" data-slot="0"></div>
+                <div class="animal-slot animal-slot--1" data-slot="1"></div>
+                <div class="animal-slot animal-slot--2" data-slot="2"></div>
+              </div>
+            </div>
+
+            <!-- 360° Draggable Ceramic Bowl Lid -->
+            <div
+              id="bowlLid"
+              class="bowl-lid is-open"
+              role="button"
+              tabindex="0"
+              aria-label="Chiếc bát úp - giữ và kéo ra bất kỳ hướng nào để nặn bát, hoặc nhấn Enter để mở nhanh"
+            >
+              <div class="bowl-lid__sheen" aria-hidden="true"></div>
+              <div class="bowl-lid__pattern" aria-hidden="true"></div>
+              <div class="bowl-lid__knob" aria-hidden="true">
+                <span class="bowl-lid__seal">TẾT</span>
+              </div>
+              <span class="bowl-lid__drag-cue" aria-hidden="true">✥ Kéo để nặn bát</span>
+            </div>
+          </div>
+
+          <!-- Drag Progress Indicator (visible while peeking, fixed slot prevents shift) -->
+          <div id="peekMeter" class="peek-meter" aria-hidden="true">
+            <span class="peek-meter__label">Độ hé bát</span>
+            <div class="peek-meter__track">
+              <div id="peekMeterFill" class="peek-meter__fill"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary Action Buttons -->
+        <div class="action-bar">
+          <button type="button" id="shakeBtn" class="btn btn-gold btn-lg action-btn-main">
+            <span aria-hidden="true">🎲</span>
+            <span>Úp bát &amp; Lắc</span>
+          </button>
+
+          <button type="button" id="shakingBtn" class="btn btn-gold btn-lg action-btn-main" disabled hidden>
+            <span aria-hidden="true">⏳</span>
+            <span>Đang lắc bát...</span>
+          </button>
+
+          <button type="button" id="quickOpenBtn" class="btn btn-gold btn-lg action-btn-main" hidden>
+            <span aria-hidden="true">👐</span>
+            <span>Mở nhanh</span>
+          </button>
+
+          <button type="button" id="reshakeBtn" class="btn btn-glass btn-lg" hidden>
+            <span aria-hidden="true">🔄</span>
+            <span>Lắc lại</span>
+          </button>
+        </div>
+
+        <!-- Current Round Result Strip -->
+        <section id="resultStrip" class="result-strip" aria-labelledby="resultHeading" aria-live="polite">
+          <div class="result-strip__head">
+            <h2 id="resultHeading" class="result-strip__title">Kết quả ván hiện tại</h2>
+            <span id="resultComboBadge" class="combo-badge" hidden></span>
+          </div>
+
+          <div id="resultPlaceholder" class="result-placeholder">
+            Chưa có ván nào được mở - hãy bấm <strong>Úp bát &amp; Lắc</strong> để thử vận may đầu xuân!
+          </div>
+
+          <div id="resultCards" class="result-cards" hidden></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p><strong>Tết Mini Games - Bò Cua Tôm Cá</strong> • Kéo nhẹ nặn bát, cười thả ga cùng hội bạn!</p>
+        <a
+          href="https://khoapqb.github.io/si_mon_shop/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="simon-footer-link"
+        >
+          <span aria-hidden="true">🌯</span>
+          <span>Đói bụng khi chơi? Ghé ngay <strong>Bánh tráng SiMon</strong> ↗</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal 1: Soi Cau (Frequency Stats + Last 20 Rounds) -->
+  <div
+    id="soiCauModal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="soiCauModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-card soi-modal-card">
+      <div class="modal-header">
+        <h2 id="soiCauModalTitle" class="modal-title">📊 Soi Cầu - Bò Cua Tôm Cá</h2>
+        <button type="button" id="closeSoiCauBtn" class="modal-close" aria-label="Đóng bảng soi cầu">
+          ×
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <section class="soi-section" aria-labelledby="freqTitle">
+          <div class="soi-section__head">
+            <h3 id="freqTitle" class="soi-section__title">Tần suất 6 con vật</h3>
+            <span id="freqSubtitle" class="soi-section__sub">Trong 20 ván gần nhất</span>
+          </div>
+          <div id="freqGrid" class="freq-grid"></div>
+        </section>
+
+        <section class="soi-section" aria-labelledby="historyTitle">
+          <div class="soi-section__head">
+            <h3 id="historyTitle" class="soi-section__title">Lịch sử 20 ván gần nhất</h3>
+            <span class="soi-section__sub">Mới nhất ở trên</span>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </div>
+
+      <div class="modal-footer">
+        <div id="soiTotalRounds" class="soi-total-text">Tổng đã lắc: 0 ván</div>
+        <button type="button" id="clearHistoryBtn" class="btn btn-cream btn-sm" disabled>
+          <span>🗑 Xóa lịch sử</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Confirm Clear History -->
+  <div
+    id="confirmClearModal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmClearTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-card modal-card--sm">
+      <div class="modal-header">
+        <h2 id="confirmClearTitle" class="modal-title">Xóa lịch sử soi cầu?</h2>
+        <button type="button" id="closeConfirmClearBtn" class="modal-close" aria-label="Hủy">
+          ×
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-desc">
+          Toàn bộ lịch sử các ván đã lắc và thống kê tần suất 6 con vật sẽ được đặt lại về 0. Bạn có chắc muốn xóa không?
+        </p>
+      </div>
+      <div class="modal-footer confirm-footer">
+        <button type="button" id="cancelClearBtn" class="btn btn-cream">Giữ lại</button>
+        <button type="button" id="proceedClearBtn" class="btn btn-red">Xóa sạch</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../../assets/vendor/confetti.browser.min.js"></script>
+  <script src="../../assets/js/audio.js?v=2.2"></script>
+  <script src="../../assets/js/effects-manager.js?v=2.2"></script>
+  <script src="../../assets/js/festive-bg.js?v=2.2"></script>
+  <script src="animals.js?v=2.2"></script>
+  <script src="game.js?v=2.2"></script>
+</body>
+</html>
